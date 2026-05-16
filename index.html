@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор чаевых</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="memphis-bg" aria-hidden="true">
+    <span class="shape shape--circle shape--yellow"></span>
+    <span class="shape shape--circle shape--pink"></span>
+    <span class="shape shape--squiggle"></span>
+    <span class="shape shape--zigzag"></span>
+    <span class="shape shape--dots"></span>
+    <span class="shape shape--triangle"></span>
+    <span class="shape shape--stripe"></span>
+  </div>
+
+  <main class="calculator">
+    <header class="calculator__header">
+      <h1>Калькулятор чаевых</h1>
+      <p class="calculator__tagline">Memphis vibes · быстрый расчёт</p>
+    </header>
+
+    <form class="calculator__form" id="tip-form">
+      <label class="field">
+        <span class="field__label">Сумма счёта</span>
+        <div class="field__input-wrap">
+          <span class="field__prefix">₽</span>
+          <input
+            type="number"
+            id="bill"
+            class="field__input"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+            required
+          >
+        </div>
+      </label>
+
+      <fieldset class="tip-options">
+        <legend class="field__label">Процент чаевых</legend>
+        <div class="tip-options__buttons" id="tip-buttons">
+          <button type="button" class="tip-btn" data-tip="5">5%</button>
+          <button type="button" class="tip-btn tip-btn--active" data-tip="10">10%</button>
+          <button type="button" class="tip-btn" data-tip="15">15%</button>
+          <button type="button" class="tip-btn" data-tip="20">20%</button>
+        </div>
+        <label class="field field--inline">
+          <span class="field__label">Свой %</span>
+          <div class="field__input-wrap field__input-wrap--small">
+            <input
+              type="number"
+              id="custom-tip"
+              class="field__input"
+              placeholder="0"
+              min="0"
+              max="100"
+              step="1"
+            >
+            <span class="field__suffix">%</span>
+          </div>
+        </label>
+      </fieldset>
+
+      <label class="field">
+        <span class="field__label">Количество человек</span>
+        <div class="field__input-wrap">
+          <input
+            type="number"
+            id="people"
+            class="field__input"
+            value="1"
+            min="1"
+            step="1"
+            required
+          >
+        </div>
+      </label>
+    </form>
+
+    <section class="results" id="results" aria-live="polite">
+      <div class="results__row">
+        <span class="results__label">Чаевые</span>
+        <span class="results__value" id="tip-amount">₽0.00</span>
+      </div>
+      <div class="results__row results__row--total">
+        <span class="results__label">Итого</span>
+        <span class="results__value" id="total-amount">₽0.00</span>
+      </div>
+      <div class="results__row results__row--highlight">
+        <span class="results__label">На человека</span>
+        <span class="results__value" id="per-person">₽0.00</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
